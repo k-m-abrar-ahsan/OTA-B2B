@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Book Flight{% endblock %}
+{% block content %}
+<h2>Book Flight</h2>
+<div class="card">
+    <div class="card-header">Passenger Details</div>
+    <div class="card-body">
+        <p><strong>Flight:</strong> {{ form.initial.airline_code }}{{ form.initial.flight_number }}</p>
+        <p><strong>From:</strong> {{ form.initial.origin }} <strong>To:</strong> {{ form.initial.destination }}</p>
+        <p><strong>Departure:</strong> {{ form.initial.departure_time }}</p>
+        <p><strong>Price:</strong> {{ form.initial.price }}</p>
+        <hr>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-success">Confirm Booking</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

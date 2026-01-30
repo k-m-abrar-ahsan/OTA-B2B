@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Booking Confirmed{% endblock %}
+{% block content %}
+<div class="alert alert-success">
+    <h4 class="alert-heading">Booking Confirmed!</h4>
+    <p>Your PNR is: <strong>{{ pnr }}</strong></p>
+    <hr>
+    <p class="mb-0">Passenger: {{ details.first_name }} {{ details.last_name }}</p>
+    <a href="{% url 'dashboard' %}" class="btn btn-primary mt-3">Back to Dashboard</a>
+</div>
+{% endblock %}

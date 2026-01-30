@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block title %}Flight Search{% endblock %}
+{% block content %}
+<h2>Search Flights</h2>
+<div class="card mb-4">
+    <div class="card-body">
+        <form method="post">
+            {% csrf_token %}
+            <div class="row">
+                <div class="col-md-3">{{ form.origin.label_tag }} {{ form.origin }}</div>
+                <div class="col-md-3">{{ form.destination.label_tag }} {{ form.destination }}</div>
+                <div class="col-md-3">{{ form.departure_date.label_tag }} {{ form.departure_date }}</div>
+                <div class="col-md-3 align-self-end">
+                    <button type="submit" class="btn btn-primary w-100">Search</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% if results %}
+<h3>Results</h3>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Airline</th>
+            <th>Flight</th>
+            <th>Origin</th>
+            <th>Dest</th>
+            <th>Departure</th>
+            <th>Price</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for flight in results %}
+        <tr>
+            <td>{{ flight.airline }}</td>
+            <td>{{ flight.flight_number }}</td>
+            <td>{{ flight.origin }}</td>
+            <td>{{ flight.destination }}</td>
+            <td>{{ flight.departure }}</td>
+            <td>{{ flight.price }}</td>
+            <td>
+                <a href="{% url 'book_flight' %}?flight_number={{ flight.flight_number }}&airline={{ flight.airline }}&departure={{ flight.departure }}&origin={{ flight.origin }}&destination={{ flight.destination }}&price={{ flight.price }}" class="btn btn-sm btn-success">Book</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endif %}
+{% endblock %}
